@@ -36,7 +36,7 @@ namespace Godot
         public void Dispose(bool disposing)
         {
             // Always dispose `NativeValue` even if disposing is true
-            NativeValue.DangerousSelfRef.Dispose();
+            NativeValue.Dispose();
 
             if (_weakReferenceToSelf != null)
             {
@@ -70,6 +70,7 @@ namespace Godot
             if (!string.IsNullOrEmpty(name))
             {
                 NativeValue = (godot_string_name.movable)NativeFuncs.godotsharp_string_name_new_from_string(name);
+                GC.KeepAlive(this);
                 _weakReferenceToSelf = DisposablesTracker.RegisterDisposable(this);
             }
         }
@@ -98,6 +99,7 @@ namespace Godot
 
             var src = (godot_string_name)NativeValue;
             NativeFuncs.godotsharp_string_name_as_string(out godot_string dest, src);
+            GC.KeepAlive(this);
             using (dest)
                 return Marshaling.ConvertStringToManaged(dest);
         }
@@ -106,7 +108,7 @@ namespace Godot
         /// Check whether this <see cref="StringName"/> is empty.
         /// </summary>
         /// <returns>If the <see cref="StringName"/> is empty.</returns>
-        public bool IsEmpty => NativeValue.DangerousSelfRef.IsEmpty;
+        public bool IsEmpty => NativeValue.Value.IsEmpty;
 
         public static bool operator ==(StringName? left, StringName? right)
         {
@@ -124,7 +126,7 @@ namespace Godot
         {
             if (other is null)
                 return false;
-            return NativeValue.DangerousSelfRef == other.NativeValue.DangerousSelfRef;
+            return NativeValue.Value == other.NativeValue.Value;
         }
 
         public static bool operator ==(StringName? left, in godot_string_name right)
@@ -151,7 +153,7 @@ namespace Godot
 
         public bool Equals(in godot_string_name other)
         {
-            return NativeValue.DangerousSelfRef == other;
+            return NativeValue.Value == other;
         }
 
         public override bool Equals([NotNullWhen(true)] object? obj)
@@ -161,7 +163,7 @@ namespace Godot
 
         public override int GetHashCode()
         {
-            return NativeValue.DangerousSelfRef.GetHashCode();
+            return NativeValue.Value.GetHashCode();
         }
     }
 }

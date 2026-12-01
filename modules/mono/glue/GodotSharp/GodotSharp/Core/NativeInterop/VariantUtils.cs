@@ -321,7 +321,16 @@ namespace Godot.NativeInterop
 
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static godot_variant CreateFromStringName(StringName? from)
-            => from != null ? CreateFromStringName((godot_string_name)from.NativeValue) : default;
+        {
+            if (from != null)
+            {
+                var ret = CreateFromStringName((godot_string_name)from.NativeValue);
+                GC.KeepAlive(from);
+                return ret;
+            }
+
+            return default;
+        }
 
         public static godot_variant CreateFromNodePath(scoped in godot_node_path from)
         {
@@ -331,7 +340,16 @@ namespace Godot.NativeInterop
 
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static godot_variant CreateFromNodePath(NodePath? from)
-            => from != null ? CreateFromNodePath((godot_node_path)from.NativeValue) : default;
+        {
+            if (from != null)
+            {
+                var ret = CreateFromNodePath((godot_node_path)from.NativeValue);
+                GC.KeepAlive(from);
+                return ret;
+            }
+
+            return default;
+        }
 
         public static godot_variant CreateFromGodotObjectPtr(IntPtr from)
         {

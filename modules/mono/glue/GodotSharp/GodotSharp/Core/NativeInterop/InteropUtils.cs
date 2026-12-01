@@ -196,6 +196,7 @@ namespace Godot.NativeInterop
                 NativeFuncs.godotsharp_internal_tie_native_managed_to_unmanaged(
                     GCHandle.ToIntPtr(strongGCHandle), GCHandle.ToIntPtr(weakGCHandle),
                     unmanaged, nativeNameSelf, refCounted.ToGodotBool());
+                GC.KeepAlive(nativeName);
             }
             else
             {

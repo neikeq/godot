@@ -43,6 +43,7 @@ public class MethodTrampolineCollector
         var nameSelf = (godot_string_name)methodKey.Name.NativeValue;
         _tryAddDelegate(_scriptPtr, &nameSelf, methodKey.ArgumentCount,
             trampoline.TrampolineDelegate, trampoline.IsStatic.ToGodotBool());
+        GC.KeepAlive(methodKey.Name);
     }
 }
 
@@ -94,6 +95,7 @@ public class PropertyTrampolineCollector
         _tryAddDelegate(_scriptPtr, &propertyNameSelf,
             getterTrampoline.TrampolineDelegate,
             setterTrampoline.TrampolineDelegate);
+        GC.KeepAlive(propertyName);
     }
 }
 
@@ -137,6 +139,7 @@ public class RaiseSignalTrampolineCollector
     {
         var nameSelf = (godot_string_name)signalKey.Name.NativeValue;
         _tryAddDelegate(_scriptPtr, &nameSelf, signalKey.ArgumentCount, trampoline.TrampolineDelegate);
+        GC.KeepAlive(signalKey.Name);
     }
 }
 

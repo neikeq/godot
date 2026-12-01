@@ -62,7 +62,7 @@ namespace Godot.Bridge
                     return godot_bool.True;
                 }
 
-                if (!godotObject.HasGodotClassMethod(GodotObject.MethodName._Set.NativeValue.DangerousSelfRef))
+                if (!godotObject.HasGodotClassMethod(GodotObject.MethodName._Set.NativeValue.Value))
                 {
                     return godot_bool.False;
                 }
@@ -118,7 +118,7 @@ namespace Godot.Bridge
                     return godot_bool.True;
                 }
 
-                if (!godotObject.HasGodotClassMethod(GodotObject.MethodName._Get.NativeValue.DangerousSelfRef))
+                if (!godotObject.HasGodotClassMethod(GodotObject.MethodName._Get.NativeValue.Value))
                 {
                     return godot_bool.False;
                 }

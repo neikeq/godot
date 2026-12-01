@@ -510,6 +510,42 @@ namespace Godot.NativeInterop
 
             [FieldOffset(8)] private godot_variant_data.godot_variant_data_mem _data;
 
+            public void Dispose()
+            {
+                switch (Type)
+                {
+                    case Variant.Type.Nil:
+                    case Variant.Type.Bool:
+                    case Variant.Type.Int:
+                    case Variant.Type.Float:
+                    case Variant.Type.Vector2:
+                    case Variant.Type.Vector2I:
+                    case Variant.Type.Rect2:
+                    case Variant.Type.Rect2I:
+                    case Variant.Type.Vector3:
+                    case Variant.Type.Vector3I:
+                    case Variant.Type.Vector4:
+                    case Variant.Type.Vector4I:
+                    case Variant.Type.Plane:
+                    case Variant.Type.Quaternion:
+                    case Variant.Type.Color:
+                    case Variant.Type.Rid:
+                        return;
+                }
+
+                var selfValue = (godot_variant)this;
+                NativeFuncs.godotsharp_variant_destroy(ref selfValue);
+                Type = Variant.Type.Nil;
+            }
+
+            public Variant.Type Type
+            {
+                [MethodImpl(MethodImplOptions.AggressiveInlining)]
+                readonly get => (Variant.Type)_typeField;
+                [MethodImpl(MethodImplOptions.AggressiveInlining)]
+                set => _typeField = (int)value;
+            }
+
             public static unsafe explicit operator movable(in godot_variant value)
                 => *(movable*)CustomUnsafe.AsPointer(ref CustomUnsafe.AsRef(value));
 
@@ -614,6 +650,15 @@ namespace Godot.NativeInterop
         {
             private IntPtr _data;
 
+            public void Dispose()
+            {
+                if (_data == IntPtr.Zero)
+                    return;
+                godot_string_name selfValue = Value;
+                NativeFuncs.godotsharp_string_name_destroy(ref selfValue);
+                _data = IntPtr.Zero;
+            }
+
             public static unsafe explicit operator movable(in godot_string_name value)
                 => *(movable*)CustomUnsafe.AsPointer(ref CustomUnsafe.AsRef(value));
 
@@ -622,6 +667,8 @@ namespace Godot.NativeInterop
 
             public unsafe ref godot_string_name DangerousSelfRef =>
                 ref CustomUnsafe.AsRef((godot_string_name*)Unsafe.AsPointer(ref this));
+
+            public godot_string_name Value => new() { _data = _data };
         }
     }
 
@@ -662,6 +709,15 @@ namespace Godot.NativeInterop
         {
             private IntPtr _data;
 
+            public void Dispose()
+            {
+                if (_data == IntPtr.Zero)
+                    return;
+                godot_node_path selfValue = Value;
+                NativeFuncs.godotsharp_node_path_destroy(ref selfValue);
+                _data = IntPtr.Zero;
+            }
+
             public static unsafe explicit operator movable(in godot_node_path value)
                 => *(movable*)CustomUnsafe.AsPointer(ref CustomUnsafe.AsRef(value));
 
@@ -670,6 +726,8 @@ namespace Godot.NativeInterop
 
             public unsafe ref godot_node_path DangerousSelfRef =>
                 ref CustomUnsafe.AsRef((godot_node_path*)Unsafe.AsPointer(ref this));
+
+            public godot_node_path Value => new() { _data = _data };
         }
     }
 
